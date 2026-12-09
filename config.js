@@ -10,7 +10,7 @@ export const firebaseConfig = {
 };
 
 // URL ที่ได้จากการ Deploy Google Apps Script
-export const APPS_SCRIPT_URL = "วาง_WEB_APP_URL_จาก_APPS_SCRIPT_ที่นี่";
+export const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyYSXzvPg8g6G48P48MzlB7PWhmtXbPuflRBr4sI1mvOeHM69myTPpkO9pySglWY_3uNQ/exec";
 
 // รหัสลับสำหรับสมัครบัญชี "ครูผู้สอน (Admin)" (ตั้งเปลี่ยนเองได้)
 export const TEACHER_REGISTER_CODE = "TEACHER2026";
