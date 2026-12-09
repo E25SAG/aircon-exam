@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>AirCon Exam | แบบทดสอบวิชาเครื่องปรับอากาศ ปวช.ไฟฟ้า</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar" id="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">❄️</div>
+        <div>
+          <div class="brand-title">AirCon Exam</div>
+          <div class="brand-sub">วิชาเครื่องปรับอากาศ ปวช.ไฟฟ้า</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <!-- กลุ่มปุ่มสลับโหมดหน้าจอ (แสดงเมื่อล็อกอินแล้ว) -->
+        <div class="segmented-group hidden" id="navTabs">
+          <button class="seg-btn active" data-view="studentDashboard" id="tabHome">บทเรียน</button>
+          <button class="seg-btn" data-view="leaderboardView" id="tabRank">อันดับ (Rank)</button>
+          <button class="seg-btn hidden" data-view="teacherDashboard" id="tabTeacher">หน้าครูผู้สอน</button>
+        </div>
+
+        <button class="icon-btn" id="themeToggle" title="สลับโหมดสว่าง/มืด">🌙</button>
+        <button class="btn-outline hidden" id="logoutBtn">ออกจากระบบ</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+
+    <!-- 1. หน้าเข้าสู่ระบบ / สมัครสมาชิก -->
+    <section id="authView" class="view-section">
+      <div class="auth-card card">
+        <div class="auth-header">
+          <h1>ยินดีต้อนรับ</h1>
+          <p>ระบบแบบทดสอบเก็บคะแนน รายวิชาเครื่องปรับอากาศ</p>
+        </div>
+
+        <div class="segmented-group full-width" id="authModeSwitch">
+          <button class="seg-btn active" data-auth="login">เข้าสู่ระบบ</button>
+          <button class="seg-btn" data-auth="register">สมัครใช้งานครั้งแรก</button>
+        </div>
+
+        <!-- ฟอร์มเข้าสู่ระบบ -->
+        <form id="loginForm" class="form-stack">
+          <div class="form-group">
+            <label>ชื่อผู้ใช้ (Username)</label>
+            <input type="text" id="loginUsername" required placeholder="กรอก Username ของคุณ" autocomplete="username" />
+          </div>
+          <div class="form-group">
+            <label>รหัสผ่าน</label>
+            <input type="password" id="loginPassword" required placeholder="กรอกรหัสผ่าน" autocomplete="current-password" />
+          </div>
+          <button type="submit" class="btn-primary full-width">เข้าสู่ระบบ</button>
+        </form>
+
+        <!-- ฟอร์มสมัครสมาชิก -->
+        <form id="registerForm" class="form-stack hidden">
+          <div class="info-banner">
+            ⚠️ <strong>หมายเหตุ:</strong> ชื่อผู้ใช้ (Username) ที่คุณตั้ง จะเป็น<strong>ชื่อที่แสดงให้เพื่อนๆ ในห้องเห็น</strong>ในตารางจัดอันดับคะแนน (Rank)
+          </div>
+          <div class="form-group">
+            <label>ตั้งชื่อผู้ใช้ (Username)</label>
+            <input type="text" id="regUsername" required minlength="3" placeholder="เช่น somchai_ac (ห้ามเว้นวรรค)" />
+          </div>
+          <div class="form-group">
+            <label>ตั้งรหัสผ่าน</label>
+            <input type="password" id="regPassword" required minlength="6" placeholder="อย่างน้อย 6 ตัวอักษร" />
+          </div>
+          <div class="form-group">
+            <label>รหัสสำหรับครูผู้สอน (นักเรียนเว้นว่างไว้)</label>
+            <input type="password" id="regTeacherCode" placeholder="เฉพาะครูผู้สอนเท่านั้น" />
+          </div>
+          <button type="submit" class="btn-primary full-width">สมัครสมาชิก</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 2. หน้ากรอกชื่อ-นามสกุล (แสดงทันทีหลังสมัครครั้งแรก) -->
+    <section id="profileSetupView" class="view-section hidden">
+      <div class="auth-card card">
+        <div class="auth-header">
+          <h1>ข้อมูลผู้เรียน</h1>
+          <p>กรุณากรอกชื่อ-นามสกุลจริง เพื่อใช้บันทึกคะแนนเก็บในรายวิชา</p>
+        </div>
+        <form id="profileSetupForm" class="form-stack">
+          <div class="form-group">
+            <label>ชื่อจริง (ไม่ต้องมีคำนำหน้า)</label>
+            <input type="text" id="setupFirstName" required placeholder="เช่น สมชาย" />
+          </div>
+          <div class="form-group">
+            <label>นามสกุล</label>
+            <input type="text" id="setupLastName" required placeholder="เช่น ใจดี" />
+          </div>
+          <button type="submit" class="btn-primary full-width">บันทึกและเข้าสู่บทเรียน</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 3. หน้าหลักนักเรียน (8 บทเรียน + แถบ Rank สรุป) -->
+    <section id="studentDashboard" class="view-section hidden">
+      <div class="welcome-strip card">
+        <div>
+          <h2 id="studentGreeting">สวัสดี</h2>
+          <p class="muted" id="studentSubInfo">เลือกบทเรียนด้านล่างเพื่อเริ่มทำแบบทดสอบ (สุ่ม 20 ข้อ / ทำได้ 3 ครั้ง นับคะแนนสูงสุด)</p>
+        </div>
+        <div class="stat-pills">
+          <div class="stat-pill">
+            <span class="label">คะแนนรวมสูงสุด</span>
+            <strong id="studentTotalScore">0 / 160</strong>
+          </div>
+          <div class="stat-pill">
+            <span class="label">อันดับปัจจุบัน</span>
+            <strong id="studentMyRank">-</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- แถบ Rank Top 3 แบบกระชับ -->
+      <div class="rank-bar card">
+        <div class="rank-bar-header">
+          <h3>🏆 ผู้นำคะแนนสูงสุด (Top Rank)</h3>
+          <button class="btn-text" id="viewAllRankBtn">ดูอันดับทั้งหมด →</button>
+        </div>
+        <div class="top-rank-list" id="topRankPreview"></div>
+      </div>
+
+      <!-- รายการ 8 บทเรียน -->
+      <div class="section-title-row">
+        <h3>บทเรียนทั้งหมด 8 หน่วยการเรียนรู้</h3>
+      </div>
+      <div class="units-grid" id="unitsGrid"></div>
+    </section>
+
+    <!-- 4. หน้าทำข้อสอบทีละข้อ -->
+    <section id="quizView" class="view-section hidden">
+      <div class="quiz-container card">
+        <div class="quiz-header">
+          <div>
+            <span class="badge" id="quizUnitBadge">บทที่ 1</span>
+            <span class="badge secondary" id="quizAttemptBadge">ครั้งที่ 1/3</span>
+          </div>
+          <div class="quiz-meta">
+            <span id="quizTimer">⏱ 00:00</span>
+            <span id="quizCounter">ข้อ 1 / 20</span>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="quizProgressFill"></div>
+        </div>
+
+        <div class="quiz-body">
+          <h2 class="question-text" id="questionText">กำลังโหลดข้อสอบ...</h2>
+          <div class="choices-list" id="choicesList"></div>
+        </div>
+
+        <div class="quiz-footer">
+          <button class="btn-outline" id="cancelQuizBtn">ออกจากแบบทดสอบ</button>
+          <button class="btn-primary" id="nextQuestionBtn" disabled>ข้อถัดไป →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. หน้าสรุปผลคะแนนหลังทำเสร็จ -->
+    <section id="quizResultView" class="view-section hidden">
+      <div class="result-card card">
+        <div class="result-icon">🎯</div>
+        <h2 id="resultUnitTitle">สรุปผลการทดสอบ</h2>
+        <div class="result-score-big" id="resultScoreText">0 / 20</div>
+        <p class="muted" id="resultMetaText">ใช้เวลา 00:00 • คะแนนสูงสุดของบทนี้: 0</p>
+        <div class="result-actions">
+          <button class="btn-primary" id="backToHomeBtn">กลับหน้าหลัก</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. หน้าตารางอันดับ (Leaderboard เต็ม) -->
+    <section id="leaderboardView" class="view-section hidden">
+      <div class="card">
+        <div class="card-header-row">
+          <div>
+            <h2>🏆 ตารางจัดอันดับคะแนน (Leaderboard)</h2>
+            <p class="muted">เรียงตามคะแนนรวมสูงสุด หากคะแนนเท่ากัน ผู้ที่ใช้เวลาน้อยกว่าจะอยู่อันดับสูงกว่า</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>อันดับ</th>
+                <th>ชื่อผู้ใช้ (Username)</th>
+                <th>คะแนนรวมสูงสุด</th>
+                <th>เวลารวม (รอบที่ดีที่สุด)</th>
+                <th>ทำไปแล้ว</th>
+              </tr>
+            </thead>
+            <tbody id="fullLeaderboardBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. หน้าครูผู้สอน (Admin Dashboard) -->
+    <section id="teacherDashboard" class="view-section hidden">
+      <div class="kpi-grid">
+        <div class="card kpi-card">
+          <span class="muted">นักเรียนทั้งหมด</span>
+          <strong id="kpiTotalStudents">0</strong>
+        </div>
+        <div class="card kpi-card">
+          <span class="muted">คะแนนเฉลี่ยรวม</span>
+          <strong id="kpiAvgScore">0</strong>
+        </div>
+        <div class="card kpi-card">
+          <span class="muted">ทำข้อสอบรวมทั้งหมด</span>
+          <strong id="kpiTotalQuestions">0 ข้อ</strong>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header-row wrap">
+          <div>
+            <h2>👩‍🏫 ระบบจัดการและติดตามผลการเรียน (ครูผู้สอน)</h2>
+            <p class="muted">ตรวจสอบคะแนนรายหน่วย จุดแข็ง-จุดอ่อน เวลาใช้งาน และรีเซ็ตรหัสผ่านนักเรียน</p>
+          </div>
+          <div class="search-group">
+            <input type="text" id="teacherSearchInput" placeholder="ค้นหาชื่อ-นามสกุล หรือ Username..." />
+            <button class="btn-outline" id="refreshTeacherBtn">รีเฟรช</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table teacher-table">
+            <thead>
+              <tr>
+                <th>นักเรียน (ชื่อ-สกุล / Username)</th>
+                <th>เข้าใช้ / เวลาสะสม / ล่าสุด</th>
+                <th>ทำไปแล้ว</th>
+                <th>คะแนนรายหน่วย (บท 1-8)</th>
+                <th>คะแนนรวม</th>
+                <th>จุดแข็ง / จุดอ่อน</th>
+                <th>จัดการ (Admin)</th>
+              </tr>
+            </thead>
+            <tbody id="teacherStudentBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Loading Overlay & Toast -->
+  <div id="loadingOverlay" class="loading-overlay hidden">
+    <div class="spinner"></div>
+    <p id="loadingText">กำลังดำเนินการ...</p>
+  </div>
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
